@@ -1,0 +1,27 @@
+version: '3.1'
+services:
+  mongo:
+    image: mongo
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: cyber
+      MONGO_INITDB_ROOT_PASSWORD: cyber@2022
+
+
+
+
+
+  redis-cache:
+    image: redis
+    container_name: redis
+    ports:
+      - 6444:6379
+
+
+
+  web:
+    image: nginx
+    ports:
+      - 8007:80
+    volumes:
+      - /container-template:/usr/share/nginx/html
